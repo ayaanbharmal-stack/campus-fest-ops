@@ -65,8 +65,10 @@
     const data = new FormData(eventForm);
     const date = String(data.get("date") || "");
     const venue = String(data.get("venue") || "").trim();
-    const start = clockMinutes(data.get("time"));
-    const end = clockMinutes(data.get("endTime"));
+    const startValue = startInput.value;
+    const endValue = endInput.value;
+    const start = clockMinutes(startValue);
+    const end = clockMinutes(endValue);
     const today = localDateISO();
     if (!date || date < today) {
       eventDate.min = today;
@@ -94,8 +96,8 @@
       name: String(data.get("name") || "").trim(),
       date: date,
       time: displayClock(start) + "–" + displayClock(end),
-      startTime: String(data.get("time")),
-      endTime: String(data.get("endTime")),
+      startTime: startValue,
+      endTime: endValue,
       venue: venue,
       capacity: Number(data.get("capacity")),
       regs: 0,
