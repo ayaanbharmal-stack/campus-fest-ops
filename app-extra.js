@@ -37,7 +37,7 @@
   }
 
   function clockMinutes(value) {
-    const match = String(value || "").trim().match(/^(d{1,2}):(d{2})(?:\s*(AM|PM))?$/i);
+    const match = String(value || "").trim().match(/^(\d{1,2}):(\d{2})(?:\s*(AM|PM))?$/i);
     if (!match || Number(match[2]) > 59) return null;
     let hours = Number(match[1]);
     if (match[3]) {
